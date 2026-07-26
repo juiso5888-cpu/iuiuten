@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make 10: Wizard Quest - 10의 마법사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Background Magic Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Header Navigation & Status Bar -->
+    <header class="app-header">
+      <div class="logo-area" id="btn-home">
+        <span class="magic-icon">✨</span>
+        <span class="logo-text">MAKE <span class="highlight">10</span></span>
+      </div>
+      
+      <div class="user-status">
+        <!-- Auth Badge -->
+        <div id="auth-status-container" class="auth-status-container">
+          <button id="btn-open-login" class="btn-auth-trigger">
+            <span class="badge-icon">🔑</span> <span id="auth-btn-label">로그인</span>
+          </button>
+        </div>
+
+        <div class="status-badge name-badge" id="btn-edit-profile" title="닉네임 변경">
+          <span class="badge-icon" id="user-avatar-icon">👤</span>
+          <span id="display-nickname">마법사</span>
+        </div>
+        
+        <div class="status-badge gold-badge">
+          <span class="badge-icon">🪙</span>
+          <span id="display-gold">0</span> <span class="gold-unit">G</span>
+        </div>
+        
+        <button id="btn-sound-toggle" class="icon-btn" title="음향 효과 On/Off">
+          <span id="sound-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      
+      <!-- 1. Home / Main Menu View -->
+      <section id="view-home" class="view active">
+        <div class="hero-section">
+          <div class="hero-tag">✨ 숫자 10 마법 수련장 ✨</div>
+          <h1 class="hero-title">10을 만드는 <span class="gradient-text">마법사 퀘스트</span></h1>
+          <p class="hero-subtitle">미니게임으로 10의 보수를 빠르게 연마하고 골드를 모아<br>숫자 마왕과의 보스 레이드에서 최단 기록을 달성해보세요!</p>
+          <div id="firebase-mode-badge" class="fb-mode-tag">🔥 Firebase 동기화 활성화됨</div>
+        </div>
+
+        <!-- Mode Select Cards Grid -->
+        <div class="menu-grid">
+          <!-- Mini Game 1 -->
+          <div class="menu-card game-card" data-game="bubble">
+            <div class="card-badge">25초 타임어택</div>
+            <div class="card-icon">🎴</div>
+            <h3>짝꿍 카드 고르기</h3>
+            <p>화면에 나열된 카드 중 합해서 10이 되는 2장의 카드를 빠르게 터치하세요!</p>
+            <div class="card-footer">
+              <span class="reward-info">보상: 최대 30G</span>
+              <button class="btn-play">도전하기</button>
+            </div>
+          </div>
+
+          <!-- Mini Game 2 -->
+          <div class="menu-card game-card" data-game="cannon">
+            <div class="card-badge">25초 순발력</div>
+            <div class="card-icon">🎯</div>
+            <h3>스피드 대포 짝꿍</h3>
+            <p>목표 숫자가 나타나면 10을 완성하는 짝꿍 숫자를 발사하여 빠르게 격추하세요!</p>
+            <div class="card-footer">
+              <span class="reward-info">보상: 최대 35G</span>
+              <button class="btn-play">도전하기</button>
+            </div>
+          </div>
+
+          <!-- Mini Game 3 -->
+          <div class="menu-card game-card" data-game="card">
+            <div class="card-badge">30초 마인드</div>
+            <div class="card-icon">🃏</div>
+            <h3>마법 카드 타임어택</h3>
+            <p>4x4 마법 카드 판에서 합이 10이 되는 카드 짝을 빠른 속도로 매칭하여 비우세요!</p>
+            <div class="card-footer">
+              <span class="reward-info">보상: 최대 45G</span>
+              <button class="btn-play">도전하기</button>
+            </div>
+          </div>
+
+          <!-- Boss Raid -->
+          <div class="menu-card boss-card" id="card-boss">
+            <div class="boss-glow"></div>
+            <div class="card-badge boss-badge">입장료: 50G</div>
+            <div class="card-icon boss-icon">👹</div>
+            <h3>숫자 마왕 보스전</h3>
+            <p>보스가 내는 10 만들기 퀴즈 10문제를 가장 빠른 시간 내에 돌파하세요!</p>
+            <div class="card-footer">
+              <span class="reward-info boss-reward">클리어 시 150G + 스피드런 기록</span>
+              <button class="btn-boss-start" id="btn-enter-boss">보스전 도전!</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extra Menu Navigation Bar -->
+        <div class="nav-bar">
+          <button class="nav-btn primary" id="btn-hall-of-fame">
+            <span class="btn-icon">🏆</span> 명예의 전당 (Top 10)
+          </button>
+          <button class="nav-btn secondary" id="btn-my-stats">
+            <span class="btn-icon">📊</span> 내 프로필 / 닉네임
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Game View Container -->
+      <section id="view-game" class="view">
+        <div class="game-header">
+          <button class="btn-back" id="btn-quit-game">← 메인으로</button>
+          <div class="game-title-area">
+            <h2 id="game-title">미니게임</h2>
+            <div id="game-combo-display" class="combo-tag">COMBO 0</div>
+          </div>
+          <div class="game-hud">
+            <div class="hud-item timer-hud">
+              <span class="hud-label">남은시간</span>
+              <span id="game-timer" class="hud-value">25</span><span class="hud-unit">초</span>
+            </div>
+            <div class="hud-item score-hud">
+              <span class="hud-label">점수</span>
+              <span id="game-score" class="hud-value">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Game 1 Stage -->
+        <div id="game-stage-bubble" class="game-stage">
+          <div class="stage-instruction">합해서 <b>10</b>이 되는 2장의 카드를 선택하세요!</div>
+          <div id="simple-card-grid" class="simple-card-grid-container"></div>
+        </div>
+
+        <!-- Mini Game 2 Stage -->
+        <div id="game-stage-cannon" class="game-stage">
+          <div class="stage-instruction">목표 숫자를 10으로 만드는 <b>짝꿍 숫자</b>를 터치하세요!</div>
+          <div class="cannon-display">
+            <div class="target-orb-wrapper">
+              <div class="orb-title">목표 숫자</div>
+              <div id="cannon-target-val" class="target-orb">7</div>
+              <div class="target-formula">+ <span class="question-mark">?</span> = 10</div>
+            </div>
+          </div>
+          <div class="cannon-controls">
+            <div class="cannon-options" id="cannon-options-container"></div>
+          </div>
+        </div>
+
+        <!-- Mini Game 3 Stage -->
+        <div id="game-stage-card" class="game-stage">
+          <div class="stage-instruction">카드 2장을 선택해 합이 <b>10</b>이면 카드가 제거됩니다!</div>
+          <div id="card-grid" class="card-grid-container"></div>
+        </div>
+      </section>
+
+      <!-- 3. Boss Raid View -->
+      <section id="view-boss" class="view">
+        <div class="boss-header">
+          <button class="btn-back" id="btn-quit-boss">← 포기하기</button>
+          <div class="boss-title-tag">👹 BOSS RAID</div>
+          <div class="boss-timer-display">
+            <span class="timer-label">경과 시간:</span>
+            <span id="boss-timer-val" class="timer-digits">0.00</span><span class="timer-sec">초</span>
+          </div>
+        </div>
+
+        <div class="boss-battle-arena">
+          <!-- Boss Visual Status -->
+          <div class="boss-avatar-box">
+            <div class="boss-hp-bar-wrapper">
+              <div class="hp-label">숫자 마왕 HP (<span id="boss-hp-count">10</span>/10)</div>
+              <div class="hp-bar-bg">
+                <div id="boss-hp-fill" class="hp-bar-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="boss-sprite-wrapper">
+              <div id="boss-avatar" class="boss-avatar-emoji">👹</div>
+              <div class="boss-name">결계의 숫자 마왕</div>
+            </div>
+          </div>
+
+          <!-- Boss Quiz Card Area -->
+          <div class="boss-quiz-card">
+            <div class="quiz-step-badge">문제 <span id="quiz-current-step">1</span> / 10</div>
+            <div class="quiz-question" id="quiz-question-text">
+              7 + <span class="blank-box">?</span> = 10
+            </div>
+            <div class="quiz-answers-grid" id="boss-answers-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Hall of Fame View -->
+      <section id="view-ranking" class="view">
+        <div class="ranking-header">
+          <button class="btn-back" id="btn-back-from-ranking">← 돌아가기</button>
+          <h2>🏆 명예의 전당 (Top 10)</h2>
+          <p class="ranking-subtext">전 세계 마법사들의 최단 보스전 타임어택 기록입니다!</p>
+        </div>
+
+        <!-- Ranking Tabs -->
+        <div class="ranking-tabs">
+          <button class="tab-btn active" data-tab="bossTime">⚡ 보스전 최단기록</button>
+          <button class="tab-btn" data-tab="gold">💰 보유 골드</button>
+          <button class="tab-btn" data-tab="clears">🎮 미니게임 클리어</button>
+        </div>
+
+        <!-- Ranking Table Card -->
+        <div class="ranking-card">
+          <div class="table-wrapper">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th class="col-rank">순위</th>
+                  <th class="col-name">마법사 닉네임</th>
+                  <th class="col-score" id="ranking-score-header">기록 (초)</th>
+                  <th class="col-date">달성일</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="modal-login" class="modal-overlay">
+      <div class="modal-content login-modal">
+        <div class="modal-header">
+          <h3>🔥 Firebase 로그인</h3>
+          <button class="modal-close" id="btn-close-login-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="login-desc">로그인하여 내 전적과 골드를 안전하게 저장하고 글로벌 명예의 전당 랭킹에 등록해보세요!</p>
+          
+          <div class="auth-buttons-group">
+            <button id="btn-google-login" class="auth-btn google-btn">
+              <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              Google 계정으로 로그인
+            </button>
+            
+            <button id="btn-anon-login" class="auth-btn anon-btn">
+              <span class="btn-icon">🕵️</span> 익명으로 플레이 시작
+            </button>
+          </div>
+          <div id="auth-error-msg" class="auth-error" style="display: none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="modal-profile" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>👤 마법사 프로필 설정</h3>
+          <button class="modal-close" id="btn-close-profile-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <label for="input-nickname">닉네임을 입력하세요</label>
+          <input type="text" id="input-nickname" placeholder="예: 숫자연산왕" maxlength="10">
+          <p class="input-tip">명예의 전당 랭킹 등록 시 사용됩니다.</p>
+          
+          <div id="logged-user-info" class="user-info-card" style="display: none;">
+            <div class="user-info-label">현재 로그인 상태:</div>
+            <div id="logged-user-email" class="user-email-text">Google 계정</div>
+            <button id="btn-logout" class="btn-logout">로그아웃</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-confirm" id="btn-save-profile">저장하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Result Modal -->
+    <div id="modal-result" class="modal-overlay">
+      <div class="modal-content result-modal">
+        <div class="result-icon" id="result-icon">🎉</div>
+        <h3 id="result-title">게임 클리어!</h3>
+        <p id="result-desc">10의 보수를 완벽히 연마하셨습니다!</p>
+        
+        <div class="result-stats-box">
+          <div class="result-stat-item">
+            <span class="stat-lbl">최종 점수</span>
+            <span class="stat-val" id="result-score">0</span>
+          </div>
+          <div class="result-stat-item">
+            <span class="stat-lbl">획득 골드</span>
+            <span class="stat-val gold-val" id="result-gold">+0 G</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-confirm" id="btn-result-ok">메인으로 돌아가기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boss Clear Result Modal -->
+    <div id="modal-boss-result" class="modal-overlay">
+      <div class="modal-content boss-result-modal">
+        <div class="result-icon" id="boss-result-icon">👑</div>
+        <h3 id="boss-result-title">숫자 마왕 격퇴 성공!</h3>
+        <p id="boss-result-desc">결계를 풀고 보스를 물리쳤습니다!</p>
+        
+        <div class="boss-record-card">
+          <div class="record-label">⏱️ 보스전 최종 클리어 타임</div>
+          <div class="record-time" id="boss-result-time">12.45 초</div>
+          <div id="boss-new-record-tag" class="new-record-badge" style="display: none;">NEW BEST RECORD!</div>
+        </div>
+
+        <div class="result-stats-box">
+          <div class="result-stat-item">
+            <span class="stat-lbl">보스전 상금</span>
+            <span class="stat-val gold-val">+150 G</span>
+          </div>
+          <div class="result-stat-item">
+            <span class="stat-lbl">명예의 전당</span>
+            <span class="stat-val" id="boss-ranking-result-text">기록 등록됨</span>
+          </div>
+        </div>
+
+        <div class="modal-footer button-group">
+          <button class="btn-secondary" id="btn-boss-result-hof">명예의 전당 보기</button>
+          <button class="btn-confirm" id="btn-boss-result-home">메인 화면으로</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
